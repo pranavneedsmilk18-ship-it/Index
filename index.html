@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AETHELSTONE — Luxury Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --obsidian: #0A0A0A;
+      --charcoal: #1E1E1E;
+      --ivory: #F5F0E8;
+      --ivory-dim: #E8E2D6;
+      --gold: #C9A84C;
+      --gold-light: #DFC070;
+      --mid: #6B6560;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--obsidian); color: var(--ivory); font-family: 'Montserrat', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.8rem 4rem; transition: background 0.5s ease, padding 0.4s ease; }
+    nav.scrolled { background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); padding: 1.2rem 4rem; border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 0.25em; color: var(--ivory); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.8rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--ivory-dim); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; position: relative; transition: color 0.3s; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.3s ease; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 1.6rem; }
+    .nav-actions a { text-decoration: none; color: var(--ivory-dim); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; }
+    .nav-actions a:hover { color: var(--gold); }
+    .btn-nav { border: 1px solid var(--gold); padding: 0.55rem 1.4rem; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold) !important; transition: background 0.3s, color 0.3s !important; }
+    .btn-nav:hover { background: var(--gold) !important; color: var(--obsidian) !important; }
+
+    /* HERO */
+    .hero { position: relative; height: 100vh; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .hero-half { position: relative; overflow: hidden; cursor: pointer; }
+    .hero-half img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 0.9s ease; filter: brightness(0.42); }
+    .hero-half:hover img { transform: scale(1.02); filter: brightness(0.55); }
+    .hero-half-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem 3.5rem; }
+    .hero-half-label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .hero-half-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.1; color: var(--ivory); margin-bottom: 1.6rem; }
+    .hero-half-title em { font-style: italic; color: var(--gold-light); }
+    .btn-ghost { display: inline-block; border: 1px solid rgba(245,240,232,0.5); padding: 0.75rem 2rem; font-family: 'Montserrat', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory); text-decoration: none; width: fit-content; transition: border-color 0.3s, color 0.3s; }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 10; pointer-events: none; }
+    .hero-brand { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 7rem); font-weight: 300; letter-spacing: 0.35em; color: var(--ivory); text-shadow: 0 0 60px rgba(0,0,0,0.9); line-height: 1.1; animation: fadeUp 1.4s ease forwards; opacity: 0; }
+    .hero-brand-sub { font-size: clamp(0.55rem, 1vw, 0.7rem); letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-top: 0.8rem; animation: fadeUp 1.4s 0.3s ease forwards; opacity: 0; }
+    .hero::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent); opacity: 0.4; z-index: 5; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* MARQUEE */
+    .marquee-strip { background: var(--gold); padding: 0.9rem 0; overflow: hidden; white-space: nowrap; }
+    .marquee-track { display: inline-flex; animation: marquee 22s linear infinite; }
+    .marquee-item { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--obsidian); font-weight: 600; padding: 0 3rem; }
+    .marquee-dot { color: var(--charcoal); opacity: 0.4; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* SECTIONS */
+    section { padding: 7rem 4rem; }
+    .section-eyebrow { font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.2; color: var(--ivory); }
+    .section-title em { font-style: italic; }
+
+    /* COLLECTIONS */
+    .collections { background: var(--charcoal); }
+    .collections-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+    .see-all { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px; transition: opacity 0.3s; }
+    .see-all:hover { opacity: 0.7; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .product-card { position: relative; overflow: hidden; cursor: pointer; }
+    .product-card-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; display: block; filter: brightness(0.88); transition: transform 0.7s ease, filter 0.4s ease; }
+    .product-card:hover .product-card-img { transform: scale(1.04); filter: brightness(0.98); }
+    .product-card-info { padding: 1.2rem 0 0; }
+    .product-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; color: var(--ivory); margin-bottom: 0.3rem; }
+    .product-card-sub { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.5rem; }
+    .product-card-price { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); }
+    .product-tag { position: absolute; top: 1rem; left: 1rem; background: var(--gold); color: var(--obsidian); font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; padding: 0.3rem 0.7rem; }
+
+    /* EDITORIAL */
+    .editorial { background: var(--obsidian); display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; min-height: 70vh; }
+    .editorial-image { position: relative; overflow: hidden; }
+    .editorial-image img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; filter: brightness(0.75); transition: transform 0.9s ease; }
+    .editorial-image:hover img { transform: scale(1.03); }
+    .editorial-content { display: flex; flex-direction: column; justify-content: center; padding: 5rem; background: var(--charcoal); }
+    .editorial-content .section-title { margin: 1rem 0 1.8rem; }
+    .editorial-content p { font-size: 0.85rem; line-height: 1.9; color: var(--mid); max-width: 38ch; margin-bottom: 2.5rem; }
+
+    /* TRACKING */
+    .tracking-section { background: var(--charcoal); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .track-card { background: var(--obsidian); border: 1px solid rgba(201,168,76,0.2); padding: 2.5rem; }
+    .track-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--ivory); margin-bottom: 0.4rem; }
+    .track-card-id { font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 2rem; }
+    .track-step { display: flex; align-items: flex-start; gap: 1.2rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .track-step:last-child { border-bottom: none; }
+    .track-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.3); flex-shrink: 0; margin-top: 3px; }
+    .track-dot.active { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(201,168,76,0.5); }
+    .track-dot.done { background: rgba(201,168,76,0.5); border-color: var(--gold); }
+    .track-step-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); }
+    .track-step.active-step .track-step-label { color: var(--ivory); }
+    .track-step-date { font-size: 0.6rem; color: var(--mid); opacity: 0.6; margin-top: 0.2rem; }
+    .track-input-group { display: flex; gap: 0; margin-top: 2rem; }
+    .track-input { flex: 1; background: var(--obsidian); border: 1px solid rgba(201,168,76,0.3); border-right: none; padding: 0.9rem 1.2rem; color: var(--ivory); font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.1em; outline: none; }
+    .track-input::placeholder { color: var(--mid); }
+    .track-input:focus { border-color: var(--gold); }
+    .track-btn { background: var(--gold); border: none; padding: 0.9rem 1.6rem; font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--obsidian); cursor: pointer; transition: background 0.3s; }
+    .track-btn:hover { background: var(--gold-light); }
+
+    /* NEWSLETTER */
+    .newsletter { background: var(--obsidian); text-align: center; padding: 7rem 4rem; position: relative; overflow: hidden; }
+    .newsletter::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%); pointer-events: none; }
+    .newsletter .section-title { margin: 1rem auto 1.2rem; max-width: 16ch; }
+    .newsletter p { font-size: 0.8rem; color: var(--mid); margin-bottom: 2.5rem; line-height: 1.8; }
+    .newsletter-form { display: flex; justify-content: center; max-width: 460px; margin: 0 auto; }
+    .newsletter-input { flex: 1; background: transparent; border: 1px solid rgba(201,168,76,0.3); border-right: none; padding: 1rem 1.4rem; color: var(--ivory); font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.1em; outline: none; }
+    .newsletter-input::placeholder { color: var(--mid); }
+    .newsletter-input:focus { border-color: var(--gold); }
+    .newsletter-btn { background: var(--gold); border: 1px solid var(--gold); padding: 1rem 2rem; font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--obsidian); cursor: pointer; transition: background 0.3s; }
+    .newsletter-btn:hover { background: var(--gold-light); }
+
+    /* FOOTER */
+    footer { background: var(--charcoal); border-top: 1px solid rgba(201,168,76,0.12); padding: 5rem 4rem 3rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+    .footer-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; letter-spacing: 0.2em; color: var(--ivory); margin-bottom: 1rem; }
+    .footer-tagline { font-size: 0.7rem; color: var(--mid); line-height: 1.8; max-width: 26ch; }
+    .footer-col-title { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .footer-links a { text-decoration: none; font-size: 0.72rem; color: var(--mid); transition: color 0.3s; }
+    .footer-links a:hover { color: var(--ivory); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-size: 0.6rem; letter-spacing: 0.1em; color: var(--mid); opacity: 0.6; }
+    .footer-social { display: flex; gap: 1.6rem; }
+    .footer-social a { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.3s; }
+    .footer-social a:hover { color: var(--gold); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ORDER FLOW */
+    .of-overlay { display: none; position: fixed; inset: 0; z-index: 500; background: var(--obsidian); overflow-y: auto; animation: ofFadeIn 0.4s ease; }
+    .of-overlay.active { display: block; }
+    @keyframes ofFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .of-nav { position: sticky; top: 0; z-index: 10; background: rgba(10,10,10,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.15); display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 4rem; }
+    .of-nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.25em; color: var(--ivory); cursor: pointer; }
+    .of-nav-steps { display: flex; align-items: center; gap: 0.5rem; }
+    .of-step { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); padding: 0.3rem 0.8rem; transition: color 0.3s; }
+    .of-step.active { color: var(--gold); }
+    .of-step.done { color: var(--ivory-dim); }
+    .of-step-sep { color: var(--mid); font-size: 0.5rem; opacity: 0.4; }
+    .of-nav-back { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); cursor: pointer; transition: color 0.3s; }
+    .of-nav-back:hover { color: var(--ivory); }
+    .of-page { padding: 4rem; max-width: 1200px; margin: 0 auto; }
+    .of-page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 300; color: var(--ivory); margin-bottom: 2.5rem; }
+    .of-page-title em { font-style: italic; color: var(--gold-light); }
+    .of-gold-line { width: 48px; height: 1px; background: var(--gold); margin-bottom: 2.5rem; }
+    .of-btn-primary { display: inline-block; background: var(--gold); color: var(--obsidian); border: none; padding: 1rem 2.8rem; font-family: 'Montserrat', sans-serif; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: background 0.3s; width: 100%; text-align: center; }
+    .of-btn-primary:hover { background: var(--gold-light); }
+    .of-btn-ghost { display: inline-block; background: transparent; color: var(--ivory); border: 1px solid rgba(245,240,232,0.3); padding: 0.9rem 2rem; font-family: 'Montserrat', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: border-color 0.3s, color 0.3s; width: 100%; text-align: center; }
+    .of-btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* PRODUCT DETAIL */
+    #page-product .of-page { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .pd-images { position: sticky; top: 100px; }
+    .pd-main-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; filter: brightness(0.92); margin-bottom: 1rem; }
+    .pd-thumbs { display: flex; gap: 0.8rem; }
+    .pd-thumb { width: 80px; height: 100px; object-fit: cover; object-position: top; filter: brightness(0.7); cursor: pointer; border: 1px solid transparent; transition: border-color 0.3s, filter 0.3s; }
+    .pd-thumb.active, .pd-thumb:hover { border-color: var(--gold); filter: brightness(0.92); }
+    .pd-eyebrow { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .pd-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 300; color: var(--ivory); line-height: 1.2; margin-bottom: 0.6rem; }
+    .pd-price { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold); margin-bottom: 2rem; }
+    .pd-desc { font-size: 0.78rem; color: var(--mid); line-height: 1.9; margin-bottom: 2rem; max-width: 44ch; }
+    .pd-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.8rem; }
+    .pd-options { display: flex; gap: 0.6rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .pd-option { border: 1px solid rgba(245,240,232,0.2); padding: 0.55rem 1.1rem; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--ivory-dim); cursor: pointer; transition: border-color 0.3s, color 0.3s, background 0.3s; background: transparent; font-family: 'Montserrat', sans-serif; }
+    .pd-option.selected, .pd-option:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
+    .pd-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 2rem 0; }
+    .pd-details { display: flex; flex-direction: column; gap: 0.8rem; }
+    .pd-detail-row { display: flex; justify-content: space-between; font-size: 0.7rem; }
+    .pd-detail-key { color: var(--mid); letter-spacing: 0.1em; }
+    .pd-detail-val { color: var(--ivory-dim); }
+
+    /* CART */
+    #page-cart .of-page { display: grid; grid-template-columns: 1fr 380px; gap: 5rem; align-items: start; }
+    .cart-items { display: flex; flex-direction: column; }
+    .cart-item { display: grid; grid-template-columns: 100px 1fr auto; gap: 1.8rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .cart-item-img { width: 100px; height: 130px; object-fit: cover; object-position: top; filter: brightness(0.85); }
+    .cart-item-brand { font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+    .cart-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--ivory); margin-bottom: 0.4rem; }
+    .cart-item-meta { font-size: 0.62rem; color: var(--mid); margin-bottom: 1rem; letter-spacing: 0.08em; }
+    .cart-qty { display: flex; align-items: center; border: 1px solid rgba(245,240,232,0.15); width: fit-content; }
+    .cart-qty-btn { background: none; border: none; color: var(--mid); font-size: 1rem; width: 32px; height: 32px; cursor: pointer; transition: color 0.3s; font-family: 'Montserrat', sans-serif; }
+    .cart-qty-btn:hover { color: var(--gold); }
+    .cart-qty-val { width: 32px; text-align: center; font-size: 0.7rem; color: var(--ivory); border-left: 1px solid rgba(245,240,232,0.1); border-right: 1px solid rgba(245,240,232,0.1); line-height: 32px; }
+    .cart-item-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--ivory); text-align: right; }
+    .cart-item-remove { font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); cursor: pointer; transition: color 0.3s; margin-top: 0.6rem; display: block; text-align: right; }
+    .cart-item-remove:hover { color: #c0392b; }
+    .cart-empty { text-align: center; padding: 5rem 0; }
+    .cart-empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.3; }
+    .cart-empty-text { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--mid); margin-bottom: 1.5rem; }
+    .order-summary { background: var(--charcoal); border: 1px solid rgba(201,168,76,0.12); padding: 2.5rem; position: sticky; top: 100px; }
+    .summary-title { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--mid); margin-bottom: 1rem; }
+    .summary-row.total { color: var(--ivory); font-weight: 500; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.2rem; margin-top: 0.5rem; }
+    .summary-row.total span:last-child { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gold); }
+    .summary-promo { display: flex; margin: 1.5rem 0; }
+    .summary-promo input { flex: 1; background: var(--obsidian); border: 1px solid rgba(201,168,76,0.2); border-right: none; padding: 0.7rem 1rem; color: var(--ivory); font-family: 'Montserrat', sans-serif; font-size: 0.65rem; outline: none; }
+    .summary-promo input:focus { border-color: var(--gold); }
+    .summary-promo button { background: transparent; border: 1px solid rgba(201,168,76,0.2); padding: 0.7rem 1rem; color: var(--gold); font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; font-family: 'Montserrat', sans-serif; transition: background 0.3s; }
+    .summary-promo button:hover { background: rgba(201,168,76,0.1); }
+
+    /* CHECKOUT */
+    #page-checkout .of-page { display: grid; grid-template-columns: 1fr 360px; gap: 5rem; align-items: start; }
+    .checkout-form { display: flex; flex-direction: column; gap: 2.5rem; }
+    .form-section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--ivory); margin-bottom: 1.4rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-grid.full { grid-template-columns: 1fr; }
+    .form-field { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-field label { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
+    .form-field input, .form-field select { background: transparent; border: 1px solid rgba(245,240,232,0.15); padding: 0.9rem 1.1rem; color: var(--ivory); font-family: 'Montserrat', sans-serif; font-size: 0.72rem; outline: none; transition: border-color 0.3s; appearance: none; }
+    .form-field input:focus, .form-field select:focus { border-color: var(--gold); }
+    .form-field select option { background: var(--charcoal); }
+    .form-field input::placeholder { color: var(--mid); }
+    .payment-methods { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    .pay-method { flex: 1; border: 1px solid rgba(245,240,232,0.15); padding: 1rem; text-align: center; cursor: pointer; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); transition: border-color 0.3s, color 0.3s; }
+    .pay-method.selected { border-color: var(--gold); color: var(--gold); }
+    .pay-method-icon { font-size: 1.2rem; display: block; margin-bottom: 0.4rem; }
+    .card-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+    .checkout-mini-cart { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 1.5rem; }
+    .mini-item { display: flex; gap: 1rem; align-items: center; }
+    .mini-item-img { width: 56px; height: 72px; object-fit: cover; object-position: top; filter: brightness(0.8); flex-shrink: 0; }
+    .mini-item-name { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: var(--ivory); margin-bottom: 0.2rem; }
+    .mini-item-meta { font-size: 0.58rem; color: var(--mid); }
+    .mini-item-price { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: var(--gold); margin-left: auto; flex-shrink: 0; }
+
+    /* CONFIRMATION */
+    #page-confirm .of-page { max-width: 680px; text-align: center; padding: 6rem 4rem; }
+    .confirm-icon { width: 72px; height: 72px; border: 1px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 2.5rem; }
+    .confirm-order-num { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .confirm-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--ivory); margin-bottom: 1.5rem; line-height: 1.2; }
+    .confirm-title em { font-style: italic; }
+    .confirm-desc { font-size: 0.78rem; color: var(--mid); line-height: 1.9; margin-bottom: 3rem; max-width: 48ch; margin-left: auto; margin-right: auto; }
+    .confirm-summary { background: var(--charcoal); border: 1px solid rgba(201,168,76,0.12); padding: 2rem; text-align: left; margin-bottom: 3rem; }
+    .confirm-sum-title { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .confirm-items { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+    .confirm-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; }
+    .confirm-item-name { color: var(--ivory-dim); }
+    .confirm-item-price { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; color: var(--gold); }
+    .confirm-total { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1rem; display: flex; justify-content: space-between; }
+    .confirm-total-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); }
+    .confirm-total-val { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold); }
+    .confirm-actions { display: flex; gap: 1rem; }
+    .confirm-actions .of-btn-primary, .confirm-actions .of-btn-ghost { width: auto; flex: 1; }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--charcoal); border: 1px solid rgba(201,168,76,0.3); border-left: 3px solid var(--gold); padding: 1.2rem 1.8rem; z-index: 9999; min-width: 280px; display: none; }
+    .toast.show { display: block; animation: toastIn 0.4s ease; }
+    .toast-title { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+    .toast-msg { font-size: 0.72rem; color: var(--ivory-dim); }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.4rem 2rem; }
+      nav.scrolled { padding: 1rem 2rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 2rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-half:first-child { display: none; }
+      .hero::after { display: none; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .editorial { grid-template-columns: 1fr; }
+      .editorial-content { padding: 3rem 2rem; }
+      .tracking-section { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      #page-product .of-page, #page-cart .of-page, #page-checkout .of-page { grid-template-columns: 1fr; }
+      .of-page { padding: 2rem; }
+      .of-nav { padding: 1rem 1.5rem; }
+      .of-nav-steps { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="#">AETHELSTONE</a>
+  <ul class="nav-links">
+    <li><a href="#men">Men</a></li>
+    <li><a href="#women">Women</a></li>
+    <li><a href="#collections">New Arrivals</a></li>
+    <li><a href="#tracking">Track Order</a></li>
+    <li><a href="#">Boutiques</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#">Search</a>
+    <a href="#">Account</a>
+    <a href="#" class="btn-nav">Bag (0)</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;" id="men">
+  <div class="hero-half">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=90&fit=crop" alt="Men's Collection"/>
+    <div class="hero-half-overlay">
+      <p class="hero-half-label">Men's Collection</p>
+      <h2 class="hero-half-title">The Art of<br/><em>Refined Tailoring</em></h2>
+      <a href="#" class="btn-ghost hero-explore">Explore Men's</a>
+    </div>
+  </div>
+  <div class="hero-center">
+    <div class="hero-brand">AETHELSTONE</div>
+    <p class="hero-brand-sub">Luxury — London — Est. 2024</p>
+  </div>
+  <div class="hero-half" id="women">
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027330d3?w=900&q=90&fit=crop" alt="Women's Collection"/>
+    <div class="hero-half-overlay" style="text-align:right;align-items:flex-end;">
+      <p class="hero-half-label">Women's Collection</p>
+      <h2 class="hero-half-title">Draped in<br/><em>Silent Luxury</em></h2>
+      <a href="#" class="btn-ghost hero-explore">Explore Women's</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">New Arrivals SS 2025</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Free Shipping Over $500</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Complimentary Gift Wrapping</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Men's Tailoring</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Women's Couture</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">New Arrivals SS 2025</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Free Shipping Over $500</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Complimentary Gift Wrapping</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Men's Tailoring</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Women's Couture</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="collections-header reveal">
+    <div>
+      <p class="section-eyebrow">Featured Pieces</p>
+      <h2 class="section-title">New <em>Arrivals</em></h2>
+    </div>
+    <a href="#" class="see-all">View All →</a>
+  </div>
+  <div class="grid-4">
+    <div class="product-card reveal" data-pid="1">
+      <span class="product-tag">New</span>
+      <img class="product-card-img" src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=600&q=90&fit=crop" alt="Cashmere Coat"/>
+      <div class="product-card-info">
+        <p class="product-card-sub">Men's — Outerwear</p>
+        <h3 class="product-card-name">Cashmere Overcoat</h3>
+        <p class="product-card-price">$2,450</p>
+      </div>
+    </div>
+    <div class="product-card reveal" data-pid="2" style="transition-delay:0.1s">
+      <img class="product-card-img" src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=90&fit=crop" alt="Silk Dress"/>
+      <div class="product-card-info">
+        <p class="product-card-sub">Women's — Evening</p>
+        <h3 class="product-card-name">Silk Bias Dress</h3>
+        <p class="product-card-price">$1,890</p>
+      </div>
+    </div>
+    <div class="product-card reveal" data-pid="3" style="transition-delay:0.2s">
+      <span class="product-tag">Exclusive</span>
+      <img class="product-card-img" src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=600&q=90&fit=crop" alt="Tailored Suit"/>
+      <div class="product-card-info">
+        <p class="product-card-sub">Men's — Formalwear</p>
+        <h3 class="product-card-name">Bespoke Wool Suit</h3>
+        <p class="product-card-price">$3,200</p>
+      </div>
+    </div>
+    <div class="product-card reveal" data-pid="4" style="transition-delay:0.3s">
+      <img class="product-card-img" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=90&fit=crop" alt="Women Blazer"/>
+      <div class="product-card-info">
+        <p class="product-card-sub">Women's — Ready-to-Wear</p>
+        <h3 class="product-card-name">Structured Blazer</h3>
+        <p class="product-card-price">$1,340</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<div class="editorial reveal">
+  <div class="editorial-image">
+    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&q=90&fit=crop" alt="Editorial Campaign"/>
+  </div>
+  <div class="editorial-content">
+    <p class="section-eyebrow">The Collection Story</p>
+    <h2 class="section-title">Silence is<br/><em>the new luxury</em></h2>
+    <p>This season, Aethelstone explores restraint as a language. Each piece is a meditation on the space between movement and stillness — garments that speak in whispers and command through presence alone.</p>
+    <a href="#" class="btn-ghost">Read the Story</a>
+  </div>
+</div>
+
+<!-- TRACKING -->
+<section class="tracking-section" id="tracking">
+  <div class="reveal">
+    <p class="section-eyebrow">Your Orders</p>
+    <h2 class="section-title">Track your<br/><em>delivery</em></h2>
+    <p style="font-size:0.8rem;color:var(--mid);line-height:1.9;margin:1.4rem 0 2.5rem;max-width:36ch;">Enter your order number to follow your parcel from our atelier to your door. Discreet packaging, always.</p>
+    <div class="track-input-group">
+      <input class="track-input" type="text" placeholder="Order number e.g. AE-2025-08841"/>
+      <button class="track-btn">Track</button>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay:0.2s">
+    <div class="track-card">
+      <h3 class="track-card-title">Bespoke Wool Suit — Midnight</h3>
+      <p class="track-card-id">ORDER #AE-2025-08841</p>
+      <div>
+        <div class="track-step"><div class="track-dot done"></div><div><p class="track-step-label">Order Confirmed</p><p class="track-step-date">June 14 · 10:22 AM</p></div></div>
+        <div class="track-step"><div class="track-dot done"></div><div><p class="track-step-label">Prepared at Atelier</p><p class="track-step-date">June 16 · 2:05 PM</p></div></div>
+        <div class="track-step active-step"><div class="track-dot active"></div><div><p class="track-step-label">In Transit — DHL Express</p><p class="track-step-date">June 18 · 8:40 AM</p></div></div>
+        <div class="track-step"><div class="track-dot"></div><div><p class="track-step-label">Out for Delivery</p><p class="track-step-date">Estimated June 20</p></div></div>
+        <div class="track-step"><div class="track-dot"></div><div><p class="track-step-label">Delivered</p><p class="track-step-date">—</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter reveal">
+  <p class="section-eyebrow">Private Access</p>
+  <h2 class="section-title">First to know.<br/><em>Always.</em></h2>
+  <p>Join our inner circle for early access to new collections,<br/>private events, and curated editorial.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Your email address"/>
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">AETHELSTONE</div>
+      <p class="footer-tagline">Luxury fashion for those who understand that elegance is always in the details — never the logo.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Men's</p>
+      <ul class="footer-links">
+        <li><a href="#">Tailoring</a></li><li><a href="#">Outerwear</a></li>
+        <li><a href="#">Knitwear</a></li><li><a href="#">Accessories</a></li><li><a href="#">Formal</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Women's</p>
+      <ul class="footer-links">
+        <li><a href="#">Ready-to-Wear</a></li><li><a href="#">Evening</a></li>
+        <li><a href="#">Outerwear</a></li><li><a href="#">Knitwear</a></li><li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">House</p>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li><li><a href="#">Boutiques</a></li>
+        <li><a href="#">Sustainability</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Aethelstone. All rights reserved.</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ORDER FLOW OVERLAYS -->
+<div class="of-overlay" id="page-product">
+  <nav class="of-nav">
+    <div class="of-nav-logo" onclick="closeFlow()">AETHELSTONE</div>
+    <div class="of-nav-steps">
+      <span class="of-step active">Product</span><span class="of-step-sep">›</span>
+      <span class="of-step">Cart</span><span class="of-step-sep">›</span>
+      <span class="of-step">Checkout</span><span class="of-step-sep">›</span>
+      <span class="of-step">Confirmation</span>
+    </div>
+    <div class="of-nav-back" onclick="closeFlow()">← Back to Store</div>
+  </nav>
+  <div class="of-page">
+    <div class="pd-images">
+      <img class="pd-main-img" id="pd-main-img" src="" alt="Product"/>
+      <div class="pd-thumbs" id="pd-thumbs"></div>
+    </div>
+    <div class="pd-info">
+      <p class="pd-eyebrow" id="pd-category"></p>
+      <h1 class="pd-title" id="pd-name"></h1>
+      <p class="pd-price" id="pd-price"></p>
+      <p class="pd-desc" id="pd-desc"></p>
+      <div class="of-gold-line"></div>
+      <p class="pd-label">Select Size</p>
+      <div class="pd-options" id="pd-sizes"></div>
+      <p class="pd-label">Select Colour</p>
+      <div class="pd-options" id="pd-colors"></div>
+      <div style="display:flex;gap:1rem;margin-top:2rem;">
+        <button class="of-btn-primary" style="flex:2" onclick="addToCart()">Add to Bag</button>
+        <button class="of-btn-ghost" style="flex:1" onclick="addToWishlist()">♡ Save</button>
+      </div>
+      <div class="pd-divider"></div>
+      <div class="pd-details" id="pd-details"></div>
+    </div>
+  </div>
+</div>
+
+<div class="of-overlay" id="page-cart">
+  <nav class="of-nav">
+    <div class="of-nav-logo" onclick="closeFlow()">AETHELSTONE</div>
+    <div class="of-nav-steps">
+      <span class="of-step done">Product</span><span class="of-step-sep">›</span>
+      <span class="of-step active">Cart</span><span class="of-step-sep">›</span>
+      <span class="of-step">Checkout</span><span class="of-step-sep">›</span>
+      <span class="of-step">Confirmation</span>
+    </div>
+    <div class="of-nav-back" onclick="showPage('page-product')">← Continue Shopping</div>
+  </nav>
+  <div class="of-page">
+    <div>
+      <h2 class="of-page-title">Your <em>Bag</em></h2>
+      <div class="of-gold-line"></div>
+      <div class="cart-items" id="cart-items-list"></div>
+    </div>
+    <div class="order-summary">
+      <p class="summary-title">Order Summary</p>
+      <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">—</span></div>
+      <div class="summary-row"><span>Shipping</span><span>Complimentary</span></div>
+      <div class="summary-row"><span>Duties &amp; Tax</span><span id="sum-tax">—</span></div>
+      <div class="summary-promo">
+        <input type="text" placeholder="Promo code" id="promo-input"/>
+        <button onclick="applyPromo()">Apply</button>
+      </div>
+      <div class="summary-row total"><span>Total</span><span id="sum-total">—</span></div>
+      <br/>
+      <button class="of-btn-primary" onclick="goCheckout()" id="checkout-btn">Proceed to Checkout</button>
+      <br/><br/>
+      <button class="of-btn-ghost" onclick="closeFlow()">Return to Store</button>
+    </div>
+  </div>
+</div>
+
+<div class="of-overlay" id="page-checkout">
+  <nav class="of-nav">
+    <div class="of-nav-logo" onclick="closeFlow()">AETHELSTONE</div>
+    <div class="of-nav-steps">
+      <span class="of-step done">Product</span><span class="of-step-sep">›</span>
+      <span class="of-step done">Cart</span><span class="of-step-sep">›</span>
+      <span class="of-step active">Checkout</span><span class="of-step-sep">›</span>
+      <span class="of-step">Confirmation</span>
+    </div>
+    <div class="of-nav-back" onclick="showPage('page-cart')">← Back to Bag</div>
+  </nav>
+  <div class="of-page">
+    <div class="checkout-form">
+      <div>
+        <h3 class="form-section-title">Contact</h3>
+        <div class="form-grid full">
+          <div class="form-field"><label>Email Address</label><input type="email" placeholder="your@email.com" id="ch-email"/></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="form-section-title">Shipping Address</h3>
+        <div class="form-grid">
+          <div class="form-field"><label>First Name</label><input type="text" placeholder="James" id="ch-first"/></div>
+          <div class="form-field"><label>Last Name</label><input type="text" placeholder="Ashworth" id="ch-last"/></div>
+        </div>
+        <div class="form-grid full" style="margin-top:1.2rem">
+          <div class="form-field"><label>Address Line 1</label><input type="text" placeholder="14 Savile Row" id="ch-addr1"/></div>
+        </div>
+        <div class="form-grid full" style="margin-top:1.2rem">
+          <div class="form-field"><label>Address Line 2 (optional)</label><input type="text" placeholder="Apartment, suite, etc."/></div>
+        </div>
+        <div class="form-grid" style="margin-top:1.2rem">
+          <div class="form-field"><label>City</label><input type="text" placeholder="London" id="ch-city"/></div>
+          <div class="form-field"><label>Postcode</label><input type="text" placeholder="W1S 3PG" id="ch-zip"/></div>
+        </div>
+        <div class="form-grid full" style="margin-top:1.2rem">
+          <div class="form-field">
+            <label>Country</label>
+            <select id="ch-country">
+              <option>United Kingdom</option><option>France</option>
+              <option>United States</option><option>Germany</option>
+              <option>Italy</option><option>Japan</option><option>UAE</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="form-section-title">Payment</h3>
+        <div class="payment-methods">
+          <div class="pay-method selected" onclick="selectPay(this)"><span class="pay-method-icon">💳</span>Card</div>
+          <div class="pay-method" onclick="selectPay(this)"><span class="pay-method-icon">🍎</span>Apple Pay</div>
+          <div class="pay-method" onclick="selectPay(this)"><span class="pay-method-icon">🅿</span>PayPal</div>
+        </div>
+        <div class="form-grid full">
+          <div class="form-field"><label>Cardholder Name</label><input type="text" placeholder="James Ashworth" id="ch-cardname"/></div>
+        </div>
+        <div class="form-grid full" style="margin-top:1.2rem">
+          <div class="form-field"><label>Card Number</label><input type="text" placeholder="•••• •••• •••• ••••" maxlength="19" id="ch-cardnum" oninput="formatCard(this)"/></div>
+        </div>
+        <div class="card-row" style="margin-top:1.2rem">
+          <div class="form-field"><label>Month</label><select><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option></select></div>
+          <div class="form-field"><label>Year</label><select><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>
+          <div class="form-field"><label>CVV</label><input type="text" placeholder="•••" maxlength="3"/></div>
+        </div>
+      </div>
+      <button class="of-btn-primary" onclick="placeOrder()">Place Order</button>
+    </div>
+    <div class="order-summary">
+      <p class="summary-title">Your Order</p>
+      <div class="checkout-mini-cart" id="checkout-mini-cart"></div>
+      <div class="summary-row"><span>Subtotal</span><span id="ch-subtotal">—</span></div>
+      <div class="summary-row"><span>Shipping</span><span>Complimentary</span></div>
+      <div class="summary-row"><span>Duties &amp; Tax</span><span id="ch-tax">—</span></div>
+      <div class="summary-row total"><span>Total</span><span id="ch-total">—</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="of-overlay" id="page-confirm">
+  <nav class="of-nav">
+    <div class="of-nav-logo" onclick="closeFlow()">AETHELSTONE</div>
+    <div class="of-nav-steps">
+      <span class="of-step done">Product</span><span class="of-step-sep">›</span>
+      <span class="of-step done">Cart</span><span class="of-step-sep">›</span>
+      <span class="of-step done">Checkout</span><span class="of-step-sep">›</span>
+      <span class="of-step active">Confirmation</span>
+    </div>
+    <div class="of-nav-back" onclick="closeFlow()">← Return to Store</div>
+  </nav>
+  <div class="of-page">
+    <div class="confirm-icon">✓</div>
+    <p class="confirm-order-num" id="confirm-order-num"></p>
+    <h2 class="confirm-title">Your order is<br/><em>confirmed</em></h2>
+    <p class="confirm-desc">Thank you for choosing Aethelstone. A confirmation has been sent to <strong id="confirm-email" style="color:var(--ivory)"></strong>. Your parcel will be prepared at our atelier and dispatched within 2 business days.</p>
+    <div class="confirm-summary">
+      <p class="confirm-sum-title">Order Details</p>
+      <div class="confirm-items" id="confirm-items"></div>
+      <div class="confirm-total">
+        <span class="confirm-total-label">Total Paid</span>
+        <span class="confirm-total-val" id="confirm-total"></span>
+      </div>
+    </div>
+    <div class="confirm-actions">
+      <button class="of-btn-primary" onclick="closeFlow()">Shop More</button>
+      <button class="of-btn-ghost" onclick="goTrack()">Track My Order</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <p class="toast-title" id="toast-title"></p>
+  <p class="toast-msg" id="toast-msg"></p>
+</div>
+
+<script>
+var PRODUCTS = [
+  {
+    id: 1,
+    name: "Cashmere Overcoat",
+    category: "Men's — Outerwear",
+    price: 2450,
+    desc: "A masterwork in double-faced cashmere, cut to fall with effortless authority. Fully canvassed, hand-stitched lapels, and horn buttons imported from Dorset.",
+    img: "https://images.unsplash.com/photo-1520975954732-35dd22299614?w=800&q=90&fit=crop",
+    thumbs: [
+      "https://images.unsplash.com/photo-1520975954732-35dd22299614?w=200&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=200&q=80&fit=crop"
+    ],
+    sizes: ["46","48","50","52","54"],
+    colors: ["Midnight","Camel","Charcoal"],
+    details: { Material:"100% Scottish Cashmere", Lining:"Silk", Origin:"Crafted in Italy", Care:"Dry clean only", Fit:"Regular" }
+  },
+  {
+    id: 2,
+    name: "Silk Bias Dress",
+    category: "Women's — Evening",
+    price: 1890,
+    desc: "Ivory silk charmeuse, cut on the bias to trace the body in fluid movement. A dress that whispers confidence — the ideal companion for any occasion that demands presence.",
+    img: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=800&q=90&fit=crop",
+    thumbs: [
+      "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=200&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=200&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1529139574466-a303027330d3?w=200&q=80&fit=crop"
+    ],
+    sizes: ["XS","S","M","L"],
+    colors: ["Ivory","Onyx","Blush"],
+    details: { Material:"100% Silk Charmeuse", Lining:"Silk", Origin:"Crafted in France", Care:"Dry clean only", Fit:"Bias Cut" }
+  },
+  {
+    id: 3,
+    name: "Bespoke Wool Suit",
+    category: "Men's — Formalwear",
+    price: 3200,
+    desc: "Super 150s wool in a midnight navy. Each suit is half-canvassed and shaped to the individual. A signature of Aethelstone tailoring heritage spanning three decades.",
+    img: "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=800&q=90&fit=crop",
+    thumbs: [
+      "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=200&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?w=200&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&fit=crop"
+    ],
+    sizes: ["46","48","50","52"],
+    colors: ["Midnight Navy","Charcoal","Chalk"],
+    details: { Material:"Super 150s Wool", Lining:"Bemberg", Origin:"Naples, Italy", Care:"Dry clean only", Fit:"Slim" }
+  },
+  {
+    id: 4,
+    name: "Structured Blazer",
+    category: "Women's — Ready-to-Wear",
+    price: 1340,
+    desc: "A power piece in double-weave wool, shaped with a nipped waist and exaggerated shoulders. Modern armour for every boardroom and beyond.",
+    img: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=90&fit=crop",
+    thumbs: [
+      "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=200&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=200&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1529139574466-a303027330d3?w=200&q=80&fit=crop"
+    ],
+    sizes: ["XS","S","M","L","XL"],
+    colors: ["Ivory","Black","Taupe"],
+    details: { Material:"Double-Weave Wool", Lining:"Silk", Origin:"Crafted in France", Care:"Dry clean only", Fit:"Structured" }
+  }
+];
+
+var cart = [];
+var currentProduct = null;
+var selectedSize = null;
+var selectedColor = null;
+var orderNum = "";
+
+function showPage(id) {
+  document.querySelectorAll(".of-overlay").forEach(function(el){ el.classList.remove("active"); });
+  document.getElementById(id).classList.add("active");
+  document.getElementById(id).scrollTop = 0;
+  document.body.style.overflow = "hidden";
+}
+function closeFlow() {
+  document.querySelectorAll(".of-overlay").forEach(function(el){ el.classList.remove("active"); });
+  document.body.style.overflow = "";
+}
+
+function openProduct(id) {
+  var p = PRODUCTS.find(function(x){ return x.id === id; });
+  if (!p) return;
+  currentProduct = p;
+  selectedSize = null;
+  selectedColor = null;
+  document.getElementById("pd-main-img").src = p.img;
+  document.getElementById("pd-category").textContent = p.category;
+  document.getElementById("pd-name").textContent = p.name;
+  document.getElementById("pd-price").textContent = "$" + p.price.toLocaleString();
+  document.getElementById("pd-desc").textContent = p.desc;
+  var thumbsEl = document.getElementById("pd-thumbs");
+  thumbsEl.innerHTML = p.thumbs.map(function(t, i){
+    return '<img class="pd-thumb' + (i===0?" active":"") + '" src="' + t + '" onclick="switchThumb(this)"/>';
+  }).join("");
+  document.getElementById("pd-sizes").innerHTML = p.sizes.map(function(s){
+    return '<button class="pd-option" onclick="selectOpt(this,\'size\')">' + s + "</button>";
+  }).join("");
+  document.getElementById("pd-colors").innerHTML = p.colors.map(function(c){
+    return '<button class="pd-option" onclick="selectOpt(this,\'color\')">' + c + "</button>";
+  }).join("");
+  document.getElementById("pd-details").innerHTML = Object.entries(p.details).map(function(e){
+    return '<div class="pd-detail-row"><span class="pd-detail-key">' + e[0] + "</span><span class=\"pd-detail-val\">" + e[1] + "</span></div>";
+  }).join("");
+  showPage("page-product");
+}
+
+function switchThumb(el) {
+  document.querySelectorAll(".pd-thumb").forEach(function(t){ t.classList.remove("active"); });
+  el.classList.add("active");
+  document.getElementById("pd-main-img").src = el.src.replace(/w=200/, "w=800").replace(/q=80/, "q=90");
+}
+
+function selectOpt(el, type) {
+  var group = el.closest(".pd-options");
+  group.querySelectorAll(".pd-option").forEach(function(b){ b.classList.remove("selected"); });
+  el.classList.add("selected");
+  if (type === "size") selectedSize = el.textContent;
+  if (type === "color") selectedColor = el.textContent;
+}
+
+function addToCart() {
+  if (!selectedSize) { showToast("Select a Size", "Please choose a size before adding to bag."); return; }
+  if (!selectedColor) { showToast("Select a Colour", "Please choose a colour before adding to bag."); return; }
+  var existing = cart.find(function(i){ return i.id === currentProduct.id && i.size === selectedSize && i.color === selectedColor; });
+  if (existing) { existing.qty++; }
+  else { cart.push(Object.assign({}, currentProduct, { size: selectedSize, color: selectedColor, qty: 1 })); }
+  updateCartBadge();
+  showToast("Added to Bag", currentProduct.name + " — " + selectedSize + " / " + selectedColor);
+  setTimeout(function(){ renderCart(); showPage("page-cart"); }, 800);
+}
+
+function addToWishlist() {
+  showToast("Saved", (currentProduct ? currentProduct.name : "Item") + " added to your wishlist.");
+}
+
+function renderCart() {
+  var el = document.getElementById("cart-items-list");
+  if (cart.length === 0) {
+    el.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛍</div><p class="cart-empty-text">Your bag is empty</p><button class="of-btn-primary" style="width:200px;margin:0 auto" onclick="closeFlow()">Browse Collection</button></div>';
+    document.getElementById("checkout-btn").style.opacity = "0.4";
+    document.getElementById("checkout-btn").disabled = true;
+  } else {
+    document.getElementById("checkout-btn").style.opacity = "";
+    document.getElementById("checkout-btn").disabled = false;
+    el.innerHTML = cart.map(function(item, idx){
+      return '<div class="cart-item">' +
+        '<img class="cart-item-img" src="' + item.img + '" alt="' + item.name + '"/>' +
+        '<div><p class="cart-item-brand">AETHELSTONE</p>' +
+        '<h3 class="cart-item-name">' + item.name + '</h3>' +
+        '<p class="cart-item-meta">Size: ' + item.size + ' &nbsp;·&nbsp; Colour: ' + item.color + '</p>' +
+        '<div class="cart-qty">' +
+        '<button class="cart-qty-btn" onclick="changeQty(' + idx + ',-1)">−</button>' +
+        '<span class="cart-qty-val">' + item.qty + '</span>' +
+        '<button class="cart-qty-btn" onclick="changeQty(' + idx + ',1)">+</button>' +
+        '</div></div>' +
+        '<div><p class="cart-item-price">$' + (item.price * item.qty).toLocaleString() + '</p>' +
+        '<span class="cart-item-remove" onclick="removeItem(' + idx + ')">Remove</span></div>' +
+        '</div>';
+    }).join("");
+  }
+  updateSummary();
+}
+
+function changeQty(idx, delta) {
+  cart[idx].qty += delta;
+  if (cart[idx].qty < 1) cart.splice(idx, 1);
+  renderCart(); updateCartBadge();
+}
+function removeItem(idx) {
+  cart.splice(idx, 1);
+  renderCart(); updateCartBadge();
+}
+
+function updateSummary() {
+  var sub = cart.reduce(function(acc, i){ return acc + i.price * i.qty; }, 0);
+  var tax = Math.round(sub * 0.1);
+  var total = sub + tax;
+  ["sum-subtotal","ch-subtotal"].forEach(function(id){ var el=document.getElementById(id); if(el) el.textContent="$"+sub.toLocaleString(); });
+  ["sum-tax","ch-tax"].forEach(function(id){ var el=document.getElementById(id); if(el) el.textContent="$"+tax.toLocaleString(); });
+  ["sum-total","ch-total"].forEach(function(id){ var el=document.getElementById(id); if(el) el.textContent="$"+total.toLocaleString(); });
+}
+
+function applyPromo() {
+  var val = document.getElementById("promo-input").value.trim().toUpperCase();
+  if (val === "STONE10") showToast("Promo Applied", "10% discount has been applied to your order.");
+  else showToast("Invalid Code", "This promo code is not valid.");
+}
+
+function updateCartBadge() {
+  var total = cart.reduce(function(a, i){ return a + i.qty; }, 0);
+  var btn = document.querySelector(".btn-nav");
+  if (btn) btn.textContent = "Bag (" + total + ")";
+}
+
+function goCheckout() {
+  if (cart.length === 0) return;
+  var mini = document.getElementById("checkout-mini-cart");
+  mini.innerHTML = cart.map(function(item){
+    return '<div class="mini-item">' +
+      '<img class="mini-item-img" src="' + item.img + '" alt="' + item.name + '"/>' +
+      '<div><p class="mini-item-name">' + item.name + '</p>' +
+      '<p class="mini-item-meta">' + item.size + ' · ' + item.color + ' · Qty ' + item.qty + '</p></div>' +
+      '<p class="mini-item-price">$' + (item.price * item.qty).toLocaleString() + '</p>' +
+      '</div>';
+  }).join("");
+  updateSummary();
+  showPage("page-checkout");
+}
+
+function selectPay(el) {
+  document.querySelectorAll(".pay-method").forEach(function(m){ m.classList.remove("selected"); });
+  el.classList.add("selected");
+}
+
+function formatCard(input) {
+  var val = input.value.replace(/\D/g,"").substring(0,16);
+  input.value = val.replace(/(.{4})/g,"$1 ").trim();
+}
+
+function placeOrder() {
+  var email = document.getElementById("ch-email").value;
+  var first = document.getElementById("ch-first").value;
+  if (!email || !first) { showToast("Missing Details", "Please fill in all required fields."); return; }
+  orderNum = "AE-2025-" + Math.floor(10000 + Math.random() * 90000);
+  document.getElementById("confirm-order-num").textContent = "Order " + orderNum;
+  document.getElementById("confirm-email").textContent = email;
+  document.getElementById("confirm-total").textContent = document.getElementById("ch-total").textContent;
+  document.getElementById("confirm-items").innerHTML = cart.map(function(item){
+    return '<div class="confirm-item">' +
+      '<span class="confirm-item-name">' + item.name + " \u00d7 " + item.qty + '</span>' +
+      '<span class="confirm-item-price">$' + (item.price * item.qty).toLocaleString() + '</span>' +
+      '</div>';
+  }).join("");
+  cart = [];
+  updateCartBadge();
+  showPage("page-confirm");
+}
+
+function goTrack() {
+  closeFlow();
+  setTimeout(function(){
+    var el = document.getElementById("tracking");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+    var inp = document.querySelector(".track-input");
+    if (inp) inp.value = orderNum;
+  }, 300);
+}
+
+var toastTimer;
+function showToast(title, msg) {
+  var t = document.getElementById("toast");
+  document.getElementById("toast-title").textContent = title;
+  document.getElementById("toast-msg").textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+// INIT
+document.addEventListener("DOMContentLoaded", function(){
+  // Sticky nav
+  var nav = document.getElementById("mainNav");
+  window.addEventListener("scroll", function(){
+    nav.classList.toggle("scrolled", window.scrollY > 80);
+  });
+
+  // Scroll reveal
+  var reveals = document.querySelectorAll(".reveal");
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(function(el){ observer.observe(el); });
+
+  // Product cards
+  document.querySelectorAll(".product-card[data-pid]").forEach(function(card){
+    card.addEventListener("click", function(){
+      openProduct(parseInt(card.getAttribute("data-pid")));
+    });
+  });
+
+  // Bag button
+  var bagBtn = document.querySelector(".btn-nav");
+  if (bagBtn) bagBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    renderCart();
+    showPage("page-cart");
+  });
+
+  // Hero explore buttons
+  var explores = document.querySelectorAll(".hero-explore");
+  explores.forEach(function(btn, i){
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      openProduct(i === 0 ? 1 : 2);
+    });
+  });
+});
+</script>
+</body>
+</html>
